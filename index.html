@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRA · Controla tu consumo eléctrico</title>
+<meta name="description" content="VYRA te ayuda a entender y reducir tu consumo de luz: escanea tus recibos, sigue tu racha de ahorro y recibe avisos claros. Descarga gratis para Android.">
+<meta name="theme-color" content="#3B1A8F">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="VYRA · Controla tu consumo eléctrico">
+<meta property="og:description" content="Escanea tus recibos de luz, sigue tu racha de ahorro y recibe avisos claros. Gratis para Android.">
+<meta property="og:image" content="assets/logo-512.png">
+<style>
+:root{
+  --bg:#F7F5FF; --surface:#FFFFFF; --text:#1B1233; --muted:#4B4565;
+  --primary:#5B21B6; --on-primary:#FFFFFF; --accent:#FACC15; --on-accent:#1B1233;
+  --border:#DDD6F3; --hero-a:#7C3AED; --hero-b:#3B1A8F; --on-hero:#FFFFFF; --focus:#1D4ED8;
+  --green:#15803D;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F0A1F; --surface:#1A1330; --text:#F3F0FF; --muted:#C4BCE0;
+    --primary:#A78BFA; --on-primary:#12082B; --border:#33295A; --focus:#93C5FD; --green:#4ADE80;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(145deg,var(--hero-a),var(--hero-b));color:var(--on-hero);padding:28px 0 72px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07)}
+nav{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;letter-spacing:.04em}
+nav img{width:40px;height:40px;border-radius:10px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin-top:44px;position:relative;z-index:1}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 16px}
+.lead{font-size:1.15rem;max-width:34ch;margin:0 0 28px;opacity:.95}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.05rem;text-decoration:none;padding:16px 26px;border-radius:16px;min-height:52px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.meta{margin-top:14px;font-size:.92rem;opacity:.92}
+.hero-logo{display:flex;justify-content:center}
+.hero-logo img{width:min(300px,70%);height:auto;aspect-ratio:1;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+main section.wrap{padding-top:56px;padding-bottom:24px}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px}
+.card .ic{font-size:1.8rem;display:block;margin-bottom:8px}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px 18px 66px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-weight:800;display:grid;place-items:center}
+.note{background:var(--surface);border-left:6px solid var(--accent);border-radius:12px;padding:16px 18px;margin-top:18px;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.privacy{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px}
+.privacy ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-logo{order:-1}.hero-logo img{width:140px;height:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Principal"><img src="assets/logo-512.png" alt="" width="40" height="40"><span>VYRA</span></nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Entiende tu luz.<br>Ahorra de verdad.</h1>
+        <p class="lead">Escanea tus recibos, sigue tu racha de ahorro y recibe avisos claros sobre tu consumo eléctrico.</p>
+        <!-- CAMBIA data-apk si tu usuario/repositorio es otro (ver guía) -->
+        <a id="descargar" class="btn" href="https://github.com/TU_USUARIO/vyra-app/releases/latest/download/vyra.apk" download>
+          <span aria-hidden="true">⬇</span> Descargar para Android
+        </a>
+        <p class="meta">Gratis · Android 6.0 o superior · Versión <span id="ver">1.0.0</span></p>
+      </div>
+      <div class="hero-logo"><img src="assets/logo-512.png" alt="Logotipo de VYRA: un rayo amarillo con una hoja verde sobre fondo morado" width="300" height="300"></div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="wrap" aria-labelledby="que">
+    <h2 id="que">Qué puedes hacer con VYRA</h2>
+    <p class="sub">Una herramienta hecha por estudiantes del TESH para que cuidar la energía sea sencillo.</p>
+    <div class="cards">
+      <article class="card"><span class="ic" aria-hidden="true">📷</span><h3>Escanea tus recibos</h3><p>Toma una foto o sube el PDF de tu recibo de luz. La lectura se hace en tu teléfono.</p></article>
+      <article class="card"><span class="ic" aria-hidden="true">📈</span><h3>Panel y análisis</h3><p>Mira tu historial de consumo y cómo cambia de un periodo a otro.</p></article>
+      <article class="card"><span class="ic" aria-hidden="true">🔥</span><h3>Racha y misiones</h3><p>Mantén periodos seguidos de ahorro, gana insignias y completa misiones.</p></article>
+      <article class="card"><span class="ic" aria-hidden="true">💡</span><h3>Avisos con Chipi</h3><p>Recomendaciones sencillas según tu consumo, explicadas por nuestra mascota.</p></article>
+      <article class="card"><span class="ic" aria-hidden="true">📱</span><h3>Widget</h3><p>Consulta tu consumo desde la pantalla de inicio sin abrir la app.</p></article>
+      <article class="card"><span class="ic" aria-hidden="true">🌗</span><h3>Claro y oscuro</h3><p>Diseño con buen contraste para que se lea cómodo a cualquier hora.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="instalar">
+    <h2 id="instalar">Cómo instalarla</h2>
+    <p class="sub">VYRA se distribuye como archivo APK, fuera de Google Play. Son 4 pasos.</p>
+    <ol class="steps">
+      <li><strong>Descarga el archivo</strong> con el botón de arriba. Pesa unos 90 MB; mejor con Wi-Fi.</li>
+      <li><strong>Ábrelo</strong> desde las notificaciones o desde la app Archivos → Descargas.</li>
+      <li><strong>Permite la instalación:</strong> si Android pregunta, toca <em>Ajustes</em> y activa <em>Permitir de esta fuente</em>; luego vuelve atrás.</li>
+      <li><strong>Toca Instalar</strong> y después Abrir. Si aparece un aviso de Play Protect, elige <em>Instalar de todos modos</em>.</li>
+    </ol>
+    <div class="note"><strong>¿Por qué el aviso?</strong> Play Protect avisa con cualquier app que no viene de Play Store. Puedes desactivar el permiso de instalación cuando termines.</div>
+  </section>
+
+  <section class="wrap" aria-labelledby="priv">
+    <h2 id="priv">Tu privacidad</h2>
+    <div class="privacy">
+      <p style="margin:0">Guardamos solo lo necesario para que la app funcione.</p>
+      <ul>
+        <li>Tus datos viven en una base de datos protegida: cada usuario solo puede ver los suyos.</li>
+        <li>La lectura de recibos con la cámara se procesa en tu teléfono.</li>
+        <li>Los avisos se generan con reglas locales, no con inteligencia artificial externa.</li>
+        <li>No vendemos tus datos.</li>
+      </ul>
+      <p style="margin:12px 0 0"><a href="privacidad.html">Leer la política de privacidad completa</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">VYRA · Proyecto de Desarrollo Sustentable · Tecnológico de Estudios Superiores de Huixquilucan (TESH)</p>
+    <p style="margin:6px 0 0">Equipo: Rodrigo, José Alberto y Karen.</p>
+  </div>
+</footer>
+</body>
+</html>

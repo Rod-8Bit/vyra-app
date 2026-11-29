@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · VYRA</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#F7F5FF;--surface:#FFFFFF;--text:#1B1233;--muted:#4B4565;--primary:#5B21B6;--border:#DDD6F3;--focus:#1D4ED8}
+@media (prefers-color-scheme: dark){:root{--bg:#0F0A1F;--surface:#1A1330;--text:#F3F0FF;--muted:#C4BCE0;--primary:#A78BFA;--border:#33295A;--focus:#93C5FD}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--primary)} :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.top{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;color:var(--text);margin-bottom:24px}
+.top img{width:40px;height:40px;border-radius:10px}
+h1{margin:0 0 6px} h2{margin:32px 0 8px;font-size:1.25rem}
+p,li{color:var(--muted)} .box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 22px}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="index.html"><img src="assets/logo-512.png" alt="" width="40" height="40"> VYRA</a>
+<h1>Política de privacidad</h1>
+<p>Última actualización: noviembre de 2026.</p>
+
+<h2>Qué datos guardamos</h2>
+<ul>
+<li>Tu correo y los datos de tu cuenta, para iniciar sesión.</li>
+<li>Los datos de tus recibos de luz (periodo, consumo, importe) que tú registras o escaneas.</li>
+<li>Tu progreso dentro de la app: racha, misiones e insignias.</li>
+</ul>
+
+<h2>Dónde se guardan</h2>
+<p>En una base de datos de Supabase con reglas de seguridad por usuario (RLS): cada persona solo puede consultar sus propios datos.</p>
+
+<h2>Cámara y lectura de recibos</h2>
+<p>La app pide acceso a la cámara o a tus archivos solo cuando agregas un recibo. El texto se lee con ML Kit directamente en tu teléfono; la imagen del recibo no se envía a servicios de inteligencia artificial externos.</p>
+
+<h2>Avisos y recomendaciones</h2>
+<p>Los avisos se calculan con reglas locales a partir de tu consumo. No usamos inteligencia artificial de terceros.</p>
+
+<h2>Lo que no hacemos</h2>
+<ul><li>No vendemos tus datos.</li><li>No mostramos publicidad.</li></ul>
+
+<h2>Eliminar tus datos</h2>
+<div class="box"><p style="margin:0">Para pedir que borremos tu cuenta y tus datos, escribe a <strong>CORREO_DEL_EQUIPO@ejemplo.com</strong> desde el correo con el que te registraste.</p></div>
+
+<h2>Contacto</h2>
+<p>Proyecto estudiantil del Tecnológico de Estudios Superiores de Huixquilucan (TESH). Equipo: Rodrigo, José Alberto y Karen.</p>
+</main>
+</body>
+</html>
